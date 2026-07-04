@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>noair — admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ===== login ===== -->
+<div id="login" class="login hidden">
+  <form id="loginForm" class="login-card">
+    <div class="wordmark">noair</div>
+    <span class="mono-label">admin access</span>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit" class="btn-sun" id="loginBtn">Sign in</button>
+    <p id="loginErr" class="err hidden"></p>
+  </form>
+</div>
+
+<!-- ===== app ===== -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <span class="wordmark">noair <em>admin</em></span>
+    <button id="logoutBtn" class="ghost">Sign out</button>
+  </header>
+
+  <!-- stat cards -->
+  <section class="cards" id="cards">
+    <div class="card"><span class="mono-label">Revenue today</span><b id="sToday">—</b><small id="sTodayOrders"></small></div>
+    <div class="card"><span class="mono-label">This week</span><b id="sWeek">—</b></div>
+    <div class="card"><span class="mono-label">This month</span><b id="sMonth">—</b><small id="sMonthOrders"></small></div>
+    <div class="card"><span class="mono-label">Orders (all)</span><b id="sOrders">—</b></div>
+    <div class="card"><span class="mono-label">AOV</span><b id="sAov">—</b></div>
+    <div class="card"><span class="mono-label">Upsell attach 30d</span><b id="sAttach">—</b><small id="sAttachAll"></small></div>
+  </section>
+
+  <!-- revenue chart -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Revenue</h2>
+      <div class="toggle" id="chartToggle">
+        <button data-mode="day" class="on">Day</button><button data-mode="week">Week</button>
+      </div>
+    </div>
+    <div id="chart" class="chart" aria-label="Revenue chart"></div>
+  </section>
+
+  <!-- units per product -->
+  <section class="panel">
+    <div class="panel-head"><h2>Products</h2></div>
+    <div class="tbl-wrap"><table id="prodTable" class="tbl">
+      <thead><tr><th>Product</th><th class="num">30d units</th><th class="num">All-time units</th><th class="num">Revenue (GBP)</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- orders -->
+  <section class="panel">
+    <div class="panel-head"><h2>Orders</h2></div>
+    <div class="filters">
+      <input id="fSearch" type="search" placeholder="Search ref / email / txn id">
+      <select id="fStatus">
+        <option value="">All statuses</option>
+        <option>paid</option><option>settled</option><option>partially_refunded</option>
+        <option>refunded</option><option>chargeback</option><option>voided</option>
+        <option>failed</option><option>pending</option>
+      </select>
+      <input id="fFrom" type="date" aria-label="From date">
+      <input id="fTo" type="date" aria-label="To date">
+      <button id="fGo" class="btn-sun small">Filter</button>
+    </div>
+    <div class="tbl-wrap"><table id="ordTable" class="tbl clickable">
+      <thead><tr><th>Ref</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Items</th><th class="num">Charged</th><th class="num">GBP</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="pager">
+      <button id="pgPrev" class="ghost">&larr; Prev</button>
+      <span id="pgInfo" class="mono-label"></span>
+      <button id="pgNext" class="ghost">Next &rarr;</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== order detail drawer ===== -->
+<div id="scrim" class="scrim hidden"></div>
+<aside id="detail" class="detail hidden" role="dialog" aria-modal="true">
+  <div class="detail-head">
+    <div><h3 id="dRef">—</h3><span class="mono-label" id="dDate"></span></div>
+    <button id="dClose" class="ghost">&times;</button>
+  </div>
+  <div class="detail-body" id="dBody"></div>
+</aside>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

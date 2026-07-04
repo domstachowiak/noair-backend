@@ -1,0 +1,17 @@
+{
+  "name": "noair-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "noair ecommerce backend — Netlify Functions + NMI + Postgres",
+  "scripts": {
+    "dev": "netlify dev",
+    "db:schema": "psql \"$DATABASE_URL\" -f db/schema.sql",
+    "db:seed": "psql \"$DATABASE_URL\" -f db/seed.sql"
+  },
+  "dependencies": {
+    "pg": "^8.11.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
