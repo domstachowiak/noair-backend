@@ -6,10 +6,6 @@
 <title>noair — Shop the NA-01</title>
 <meta name="description" content="Shop the noair NA-01 desktop vaporizer, the herb bundle, dry herb adapters and replacement glass. Cool, clean draws — no flame, no smoke.">
 
-<link rel="preconnect" href="https://app.snipcart.com">
-<link rel="preconnect" href="https://cdn.snipcart.com">
-<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.7.3/default/snipcart.css">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -162,7 +158,7 @@ img{max-width:100%;display:block}
   <div class="nav-r">
     <a href="index.html" class="lnk">Home</a>
     <a href="#faq" class="lnk">FAQ</a>
-    <button class="bag snipcart-checkout" aria-label="Open your bag">Bag <b class="snipcart-items-count">0</b></button>
+    <a href="checkout.html" class="bag" aria-label="Go to checkout">Bag <b id="bagCount">0</b></a>
   </div>
 </nav>
 
@@ -189,13 +185,7 @@ img{max-width:100%;display:block}
       </ul>
       <div class="pbuy">
         <div class="pprice"><s>$210</s>$199<span class="psave">You save $11</span></div>
-        <button class="atc snipcart-add-item"
-          data-item-id="na-01-bundle"
-          data-item-name="NA-01 Herb Bundle"
-          data-item-price="199.00"
-          data-item-url="/shop.html"
-          data-item-description="NA-01 device, 2 dry-herb adapters and a replacement glass piece."
-          data-item-image="images/bundle.webp">Add to cart</button>
+        <a class="atc" href="checkout.html?sku=na01-bundle&qty=1">Add to cart</a>
       </div>
     </div>
   </article>
@@ -210,13 +200,7 @@ img{max-width:100%;display:block}
       <p class="pdesc">The vaporizer on its own. A hand-cast mineral body and glass draw path, with four heat profiles for a cool, clean, full-flavoured session.</p>
       <div class="pbuy">
         <div class="pprice">$120</div>
-        <button class="atc snipcart-add-item"
-          data-item-id="na-01"
-          data-item-name="noair NA-01 (device only)"
-          data-item-price="120.00"
-          data-item-url="/shop.html"
-          data-item-description="The noair NA-01 desktop vaporizer, device only."
-          data-item-image="images/na-01.webp">Add — $120</button>
+        <a class="atc" href="checkout.html?sku=na01-device&qty=1">Add — $120</a>
       </div>
     </div>
   </article>
@@ -231,13 +215,7 @@ img{max-width:100%;display:block}
       <p class="pdesc">A pair of adapters that ready the NA-01 for dry botanicals. Keep a spare on hand, or refresh a worn one for a cleaner draw.</p>
       <div class="pbuy">
         <div class="pprice">$30</div>
-        <button class="atc snipcart-add-item"
-          data-item-id="adapters-2pk"
-          data-item-name="Dry Herb Adapters (2-pack)"
-          data-item-price="30.00"
-          data-item-url="/shop.html"
-          data-item-description="Two dry-herb adapters for the noair NA-01."
-          data-item-image="images/adapters.webp">Add — $30</button>
+        <a class="atc" href="checkout.html?sku=adapter-2pk&qty=1">Add — $30</a>
       </div>
     </div>
   </article>
@@ -252,13 +230,7 @@ img{max-width:100%;display:block}
       <p class="pdesc">A spare hand-finished glass piece for the NA-01. The cleanest, coolest draws come through fresh, clear glass.</p>
       <div class="pbuy">
         <div class="pprice">$60</div>
-        <button class="atc snipcart-add-item"
-          data-item-id="glass-1"
-          data-item-name="Replacement Glass"
-          data-item-price="60.00"
-          data-item-url="/shop.html"
-          data-item-description="Replacement glass piece for the noair NA-01."
-          data-item-image="images/glass.webp">Add — $60</button>
+        <a class="atc" href="checkout.html?sku=glass-single&qty=1">Add — $60</a>
       </div>
     </div>
   </article>
@@ -322,19 +294,9 @@ img{max-width:100%;display:block}
 
 <div class="toast" id="toast" role="status"></div>
 
-<!-- ============ SNIPCART ============ -->
-<!-- 1) Create a free Snipcart account · 2) paste your PUBLIC API key below · 3) deploy this folder. -->
-<div hidden id="snipcart" data-api-key="REPLACE_WITH_YOUR_SNIPCART_PUBLIC_API_KEY"></div>
-<script async src="https://cdn.snipcart.com/themes/v3.7.3/default/snipcart.js"></script>
-
 <script>
 (function(){
   "use strict";
-  var toast=document.getElementById('toast'),tT;
-  function show(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('on')},2400)}
-  [].slice.call(document.querySelectorAll('.snipcart-add-item')).forEach(function(b){
-    b.addEventListener('click',function(){show('Added — '+(b.getAttribute('data-item-name')||''))})
-  });
   var ups=[].slice.call(document.querySelectorAll('.up'));
   if(!('IntersectionObserver' in window)){ups.forEach(function(el){el.classList.add('in')});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});

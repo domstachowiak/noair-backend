@@ -362,15 +362,29 @@ const $=s=>document.querySelector(s);
 const SYM={GBP:"£",USD:"$",CAD:"C$"};
 /* price lists in minor units — mirrors the backend products table */
 const CATALOG={
-  "na01-device":   {name:"noair NA-01",        sub:"stone desktop vaporizer · device", GBP:8900, USD:12000, CAD:16500, orb:""},
-  "adapter-single":{name:"Dry Herb Adapter",   sub:"loose-leaf attachment · single",   GBP:2000, USD:2600,  CAD:3600,  orb:"flat"},
-  "glass-single":  {name:"Replacement Glass",  sub:"borosilicate chimney · single",    GBP:1500, USD:2000,  CAD:2800,  orb:""}
+  "na01-bundle":    {name:"NA-01 Herb Bundle",  sub:"device + adapters + glass · complete kit", GBP:15900, USD:19900, CAD:27500, orb:""},
+  "na01-device":    {name:"noair NA-01",        sub:"stone desktop vaporizer · device",         GBP:8900,  USD:12000, CAD:16500, orb:""},
+  "na01-device-adp":{name:"noair NA-01",        sub:"stone desktop vaporizer · device + adapter", GBP:9900, USD:13400, CAD:18400, orb:""},
+  "adapter-single": {name:"Dry Herb Adapter",   sub:"loose-leaf attachment · single",           GBP:2000,  USD:2600,  CAD:3600,  orb:"flat"},
+  "adapter-2pk":    {name:"Dry Herb Adapters",  sub:"loose-leaf attachment · 2-pack",           GBP:3600,  USD:4600,  CAD:6400,  orb:"flat"},
+  "glass-single":   {name:"Replacement Glass",  sub:"borosilicate chimney · single",            GBP:1500,  USD:2000,  CAD:2800,  orb:""},
+  "glass-2pk":      {name:"Replacement Glass",  sub:"borosilicate chimney · 2-pack",            GBP:2700,  USD:3600,  CAD:5000,  orb:""}
 };
 const UPSELLS=["adapter-single","glass-single"];
 
+/* seed the cart from ?sku=&qty= (set by shop.html's Add to cart links);
+   falls back to the NA-01 device so the page never opens empty during a demo */
+function cartFromQuery(){
+  const p=new URLSearchParams(location.search);
+  const sku=p.get("sku");
+  const qty=Math.max(1,Math.min(20,parseInt(p.get("qty")||"1",10)||1));
+  if(sku&&CATALOG[sku])return[{sku,qty,is_upsell:false}];
+  return[{sku:"na01-device",qty:1,is_upsell:false}];
+}
+
 const state={
   ccy:"GBP",
-  cart:[{sku:"na01-device",qty:1,is_upsell:false}]
+  cart:cartFromQuery()
 };
 
 const money=(minor)=>SYM[state.ccy]+(minor/100).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
