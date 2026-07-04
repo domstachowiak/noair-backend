@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>noair — Shop the NA-01</title>
+<meta name="description" content="Shop the noair NA-01 desktop vaporizer, the herb bundle, dry herb adapters and replacement glass. Cool, clean draws — no flame, no smoke.">
+
+<link rel="preconnect" href="https://app.snipcart.com">
+<link rel="preconnect" href="https://cdn.snipcart.com">
+<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.7.3/default/snipcart.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --shell:#F6F0E2; --ink:#2B2620; --foam:#FFF8EC;
+  --sun:#E8722F; --sun2:#C7551D; --gold:#FFB163;
+  --d:"Unbounded",system-ui,sans-serif;
+  --b:"Inter Tight",system-ui,sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--shell);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(16px,4vw,40px);background:rgba(246,240,226,.72);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid rgba(43,38,32,.08)}
+.wordmark{font-family:var(--d);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink)}
+.nav-r{display:flex;align-items:center;gap:22px}
+.nav-r a.lnk{font-family:var(--m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(43,38,32,.7);transition:color .2s}
+.nav-r a.lnk:hover{color:var(--ink)}
+.bag{display:flex;align-items:center;gap:9px;font-family:var(--m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--foam);padding:10px 17px;border-radius:999px;
+  background:linear-gradient(180deg,#F08038,var(--sun2));box-shadow:0 10px 24px -10px rgba(216,98,43,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s var(--ease)}
+.bag:hover{transform:translateY(-1px)}
+.bag b{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;border-radius:99px;
+  background:rgba(255,255,255,.92);color:var(--sun2);font-size:.58rem;padding:0 5px;font-weight:500}
+
+/* shop hero */
+.shophero{padding:clamp(48px,8vw,90px) clamp(20px,5vw,56px) clamp(30px,4vw,48px);max-width:1180px;margin:0 auto}
+.eye{display:inline-flex;align-items:center;gap:12px;font-family:var(--m);font-size:.62rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sun2)}
+.eye::before{content:"";width:30px;height:1px;background:rgba(199,85,29,.45)}
+.shophero h1{font-family:var(--d);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em;margin:16px 0 14px;line-height:1.04}
+.shophero p{max-width:52ch;color:rgba(43,38,32,.66);font-size:1.05rem}
+
+/* product grid */
+.pgrid{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(40px,6vw,80px);
+  display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pcard{position:relative;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,248,236,.42));
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 22px 54px -28px rgba(40,18,2,.42),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .3s var(--ease),box-shadow .3s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 30px 64px -28px rgba(40,18,2,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.pcard.feature{grid-column:1/-1;flex-direction:row}
+.pmedia{position:relative;aspect-ratio:4/3;flex:none;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(80% 70% at 50% 32%,rgba(255,255,255,.6),transparent 60%),linear-gradient(155deg,#FBEAD2,#F4D8B4)}
+.pcard.feature .pmedia{flex:0 0 46%;aspect-ratio:auto;min-height:340px}
+.pmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.porb{width:52%;aspect-ratio:1/1.42;border-radius:46% 46% 44% 44%/40% 40% 60% 60%;
+  background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,177,99,.38));border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 12px 34px rgba(255,255,255,.6),inset 0 -16px 34px rgba(199,85,29,.22),0 16px 40px -18px rgba(40,18,2,.4)}
+.porb.flat{aspect-ratio:1.7/1;border-radius:50%}
+.pbody{padding:28px 28px 26px;display:flex;flex-direction:column;flex:1}
+.pcard.feature .pbody{padding:40px 42px;justify-content:center}
+.ptag{font-family:var(--m);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun2);margin-bottom:12px;display:inline-block}
+.ptag.gold{color:#9A6310}
+.pname{font-family:var(--d);font-weight:400;font-size:1.4rem;line-height:1.12;letter-spacing:-.005em}
+.pcard.feature .pname{font-size:2rem}
+.psub{font-family:var(--m);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,38,32,.5);margin:8px 0 14px}
+.pdesc{color:rgba(43,38,32,.68);font-size:.94rem;margin-bottom:16px;flex:1}
+.pincl{list-style:none;margin:0 0 18px;display:grid;gap:7px}
+.pincl li{font-size:.86rem;color:rgba(43,38,32,.66);padding-left:18px;position:relative}
+.pincl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:99px;background:var(--sun);box-shadow:0 0 0 3px rgba(232,114,47,.18)}
+.pbuy{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;flex-wrap:wrap}
+.pprice{font-family:var(--d);font-weight:400;font-size:1.6rem}
+.pprice s{font-family:var(--b);font-size:.92rem;color:rgba(43,38,32,.4);margin-right:8px}
+.psave{display:block;font-family:var(--m);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sun2);margin-top:3px}
+.atc{font-family:var(--m);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#FFF7EC;
+  padding:14px 24px;border-radius:999px;background:linear-gradient(180deg,#F08038,var(--sun2));
+  box-shadow:0 12px 28px -8px rgba(216,98,43,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .3s}
+.atc:hover{transform:translateY(-2px);box-shadow:0 16px 34px -8px rgba(216,98,43,.7)}
+.atc:active{transform:scale(.97)}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}.pcard.feature{flex-direction:column}.pcard.feature .pmedia{flex:none;aspect-ratio:4/3;min-height:0}}
+
+/* trust strip */
+.trust{border-top:1px solid rgba(43,38,32,.1);border-bottom:1px solid rgba(43,38,32,.1)}
+.trust-in{max-width:1180px;margin:0 auto;padding:22px clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.trust span{font-family:var(--m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,38,32,.6)}
+
+/* faq */
+.faqsec{max-width:820px;margin:0 auto;padding:clamp(56px,8vw,100px) clamp(20px,5vw,56px)}
+.faqsec .eye{justify-content:center;display:flex;margin-bottom:14px}
+.faqsec h2{font-family:var(--d);font-weight:400;font-size:clamp(1.6rem,3.5vw,2.3rem);text-align:center;margin-bottom:40px}
+.faq{border-top:1px solid rgba(43,38,32,.12)}
+.faq:last-of-type{border-bottom:1px solid rgba(43,38,32,.12)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 2px;display:flex;justify-content:space-between;align-items:center;gap:18px;
+  font-family:var(--d);font-weight:400;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:22px;height:22px;position:relative;transition:transform .3s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;background:var(--sun2);border-radius:2px}
+.faq summary .pm::before{left:0;top:10px;width:22px;height:2px}
+.faq summary .pm::after{left:10px;top:0;width:2px;height:22px;transition:opacity .3s}
+.faq[open] summary .pm::after{opacity:0}
+.faq-body{padding:0 2px 22px;color:rgba(43,38,32,.68);font-size:.95rem;max-width:680px}
+
+/* footer */
+.foot{background:#211810;color:var(--foam);padding:64px clamp(20px,5vw,56px) 36px}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:38px;
+  padding-bottom:40px;border-bottom:1px solid rgba(255,248,236,.12)}
+.foot-brand{font-family:var(--d);font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin-bottom:12px}
+.foot p{color:rgba(255,248,236,.6);font-size:.9rem;max-width:300px}
+.foot h5{font-family:var(--m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,236,.45);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a{color:rgba(255,248,236,.78);font-size:.9rem;transition:color .2s}
+.foot a:hover{color:var(--foam)}
+.foot-bot{max-width:1180px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;font-family:var(--m);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,248,236,.4)}
+.foot-bot .lg{max-width:62ch;text-transform:none;letter-spacing:.02em;line-height:1.5}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+
+/* toast */
+.toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-180%);z-index:90;
+  display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:92vw;
+  background:rgba(33,24,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--foam);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 22px;
+  font-family:var(--m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;transition:transform .5s var(--ease)}
+.toast::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--sun);flex:none}
+.toast.on{transform:translate(-50%,0)}
+
+.up{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--sun2);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a href="index.html" class="wordmark">noair</a>
+  <div class="nav-r">
+    <a href="index.html" class="lnk">Home</a>
+    <a href="#faq" class="lnk">FAQ</a>
+    <button class="bag snipcart-checkout" aria-label="Open your bag">Bag <b class="snipcart-items-count">0</b></button>
+  </div>
+</nav>
+
+<section class="shophero">
+  <span class="eye">the shop</span>
+  <h1>Pick your kit.</h1>
+  <p>Start with the device on its own, or take the complete herb bundle and have everything you need in one box. Prices in USD.</p>
+</section>
+
+<div class="pgrid">
+
+  <!-- FEATURE: BUNDLE -->
+  <article class="pcard feature up">
+    <div class="pmedia"><!-- drop images/bundle.webp here --><div class="porb"></div></div>
+    <div class="pbody">
+      <span class="ptag gold">Best value · complete kit</span>
+      <h2 class="pname">NA-01 Herb Bundle</h2>
+      <span class="psub">device + adapters + glass · everything in one box</span>
+      <p class="pdesc">The simplest way to start. The NA-01, two dry-herb adapters and a spare glass piece — cool, clean, full-flavoured draws, with nothing else to buy.</p>
+      <ul class="pincl">
+        <li>1 × noair NA-01 desktop vaporizer</li>
+        <li>2 × dry-herb adapters</li>
+        <li>1 × replacement glass piece</li>
+      </ul>
+      <div class="pbuy">
+        <div class="pprice"><s>$210</s>$199<span class="psave">You save $11</span></div>
+        <button class="atc snipcart-add-item"
+          data-item-id="na-01-bundle"
+          data-item-name="NA-01 Herb Bundle"
+          data-item-price="199.00"
+          data-item-url="/shop.html"
+          data-item-description="NA-01 device, 2 dry-herb adapters and a replacement glass piece."
+          data-item-image="images/bundle.webp">Add to cart</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- NA-01 DEVICE -->
+  <article class="pcard up">
+    <div class="pmedia"><div class="porb"></div></div>
+    <div class="pbody">
+      <span class="ptag">the device</span>
+      <h2 class="pname">noair NA-01</h2>
+      <span class="psub">stone desktop vaporizer · dry herb</span>
+      <p class="pdesc">The vaporizer on its own. A hand-cast mineral body and glass draw path, with four heat profiles for a cool, clean, full-flavoured session.</p>
+      <div class="pbuy">
+        <div class="pprice">$120</div>
+        <button class="atc snipcart-add-item"
+          data-item-id="na-01"
+          data-item-name="noair NA-01 (device only)"
+          data-item-price="120.00"
+          data-item-url="/shop.html"
+          data-item-description="The noair NA-01 desktop vaporizer, device only."
+          data-item-image="images/na-01.webp">Add — $120</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ADAPTERS -->
+  <article class="pcard up">
+    <div class="pmedia"><div class="porb flat"></div></div>
+    <div class="pbody">
+      <span class="ptag">accessory · 2-pack</span>
+      <h2 class="pname">Dry Herb Adapters</h2>
+      <span class="psub">loose-leaf attachment · fits NA-01</span>
+      <p class="pdesc">A pair of adapters that ready the NA-01 for dry botanicals. Keep a spare on hand, or refresh a worn one for a cleaner draw.</p>
+      <div class="pbuy">
+        <div class="pprice">$30</div>
+        <button class="atc snipcart-add-item"
+          data-item-id="adapters-2pk"
+          data-item-name="Dry Herb Adapters (2-pack)"
+          data-item-price="30.00"
+          data-item-url="/shop.html"
+          data-item-description="Two dry-herb adapters for the noair NA-01."
+          data-item-image="images/adapters.webp">Add — $30</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- GLASS -->
+  <article class="pcard up">
+    <div class="pmedia"><div class="porb"></div></div>
+    <div class="pbody">
+      <span class="ptag">accessory</span>
+      <h2 class="pname">Replacement Glass</h2>
+      <span class="psub">borosilicate chimney + collar · fits NA-01</span>
+      <p class="pdesc">A spare hand-finished glass piece for the NA-01. The cleanest, coolest draws come through fresh, clear glass.</p>
+      <div class="pbuy">
+        <div class="pprice">$60</div>
+        <button class="atc snipcart-add-item"
+          data-item-id="glass-1"
+          data-item-name="Replacement Glass"
+          data-item-price="60.00"
+          data-item-url="/shop.html"
+          data-item-description="Replacement glass piece for the noair NA-01."
+          data-item-image="images/glass.webp">Add — $60</button>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<div class="trust">
+  <div class="trust-in">
+    <span>Discreet, unbranded packaging</span>
+    <span>Secure checkout</span>
+    <span>30-day returns</span>
+    <span>For adults 18+</span>
+  </div>
+</div>
+
+<section class="faqsec" id="faq">
+  <span class="eye">good to know</span>
+  <h2>Questions, answered.</h2>
+  <details class="faq"><summary>What can I use in the NA-01?<span class="pm"></span></summary>
+    <div class="faq-body">The NA-01 is designed for dry botanicals. It gently heats your blend to release vapour rather than burning it. Always follow the laws that apply where you live.</div></details>
+  <details class="faq"><summary>How is vapour different from smoke?<span class="pm"></span></summary>
+    <div class="faq-body">Smoke comes from burning material with an open flame — hot and harsh. The NA-01 warms your blend below the point of combustion, so what you draw is cooler, smoother, lighter on the throat and far more flavourful.</div></details>
+  <details class="faq"><summary>Do you ship discreetly?<span class="pm"></span></summary>
+    <div class="faq-body">Yes. Every order arrives in plain, unbranded packaging with no mention of the contents on the outside.</div></details>
+  <details class="faq"><summary>How do payments work?<span class="pm"></span></summary>
+    <div class="faq-body">Checkout is handled securely by our payment provider — your card details are processed there and never stored on this site. You'll see the full total, including shipping, before you confirm.</div></details>
+  <details class="faq"><summary>What's your return policy?<span class="pm"></span></summary>
+    <div class="faq-body">Unopened items can be returned within 30 days. Reach us any time and we'll make it right.</div></details>
+</section>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">noair</div>
+      <p>A quieter, cleaner way to enjoy your blend. Hand-cast, glass-finished, built for the smoothest draw at home.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">NA-01 device</a></li>
+        <li><a href="#">Herb bundle</a></li>
+        <li><a href="#">Dry herb adapters</a></li>
+        <li><a href="#">Replacement glass</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>noair</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#faq">Shipping &amp; returns</a></li>
+        <li><a href="#faq">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span class="lg">For adults 18+ only. Keep away from children and pets. Use responsibly and in line with the laws of your country. Vapour products are not risk-free.</span>
+    <span>© 2026 noair — NA-01</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ============ SNIPCART ============ -->
+<!-- 1) Create a free Snipcart account · 2) paste your PUBLIC API key below · 3) deploy this folder. -->
+<div hidden id="snipcart" data-api-key="REPLACE_WITH_YOUR_SNIPCART_PUBLIC_API_KEY"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.7.3/default/snipcart.js"></script>
+
+<script>
+(function(){
+  "use strict";
+  var toast=document.getElementById('toast'),tT;
+  function show(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('on')},2400)}
+  [].slice.call(document.querySelectorAll('.snipcart-add-item')).forEach(function(b){
+    b.addEventListener('click',function(){show('Added — '+(b.getAttribute('data-item-name')||''))})
+  });
+  var ups=[].slice.call(document.querySelectorAll('.up'));
+  if(!('IntersectionObserver' in window)){ups.forEach(function(el){el.classList.add('in')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    ups.forEach(function(el){io.observe(el)});}
+})();
+</script>
+</body>
+</html>

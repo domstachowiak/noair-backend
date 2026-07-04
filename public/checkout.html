@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>noair — checkout</title>
+<meta name="description" content="Secure checkout for your noair NA-01 kit.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --shell:#F6F0E2; --ink:#2B2620; --foam:#FFF8EC;
+  --sun:#E8722F; --sun2:#C7551D; --gold:#FFB163;
+  --d:"Unbounded",system-ui,sans-serif;
+  --b:"Inter Tight",system-ui,sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --line:rgba(43,38,32,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--b);background:var(--shell);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+
+/* ===== minimal checkout nav ===== */
+.nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(16px,4vw,40px);background:rgba(246,240,226,.78);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid rgba(43,38,32,.08)}
+.wordmark{font-family:var(--d);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink)}
+.nav .back{font-family:var(--m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,38,32,.65);transition:color .2s}
+.nav .back:hover{color:var(--ink)}
+.nav .secure{display:flex;align-items:center;gap:7px;font-family:var(--m);font-size:.56rem;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(43,38,32,.5)}
+.nav .secure svg{width:12px;height:12px;stroke:var(--sun2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== layout ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px) 90px;
+  display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:clamp(28px,4vw,56px);align-items:start}
+.headline{grid-column:1/-1;margin-bottom:6px}
+.eye{display:inline-flex;align-items:center;gap:12px;font-family:var(--m);font-size:.62rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sun2)}
+.eye::before{content:"";width:30px;height:1px;background:rgba(199,85,29,.45)}
+.headline h1{font-family:var(--d);font-weight:400;font-size:clamp(1.9rem,4.6vw,2.9rem);letter-spacing:-.02em;margin-top:14px;line-height:1.06}
+
+.colL{animation:fadeUp .7s var(--ease) both}
+.colR{position:sticky;top:82px;animation:fadeUp .7s var(--ease) .08s both}
+/* summary sits before the form in source (mobile stacking), but renders right on desktop */
+@media(min-width:881px){
+  .colL{grid-column:1;grid-row:2}
+  .colR{grid-column:2;grid-row:2}
+  .trust{grid-row:3}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ===== form sections ===== */
+.step{margin-bottom:30px}
+.step-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.step-num{font-family:var(--m);font-size:.62rem;letter-spacing:.2em;color:var(--sun2)}
+.step-head h2{font-family:var(--d);font-weight:400;font-size:1.25rem;letter-spacing:-.01em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+.f label{display:block;font-family:var(--m);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(43,38,32,.55);margin-bottom:7px}
+.f input,.f select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(43,38,32,.16);
+  background:var(--foam);font:inherit;font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.f input::placeholder{color:rgba(43,38,32,.32)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--sun2);box-shadow:0 0 0 3px rgba(232,114,47,.16)}
+.f select{appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%232B2620' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center}
+
+/* payment card block — Collect.js will replace the three inputs later */
+.paycard{border-radius:20px;padding:22px 20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,248,236,.42));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 20px 50px -26px rgba(40,18,2,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.paycard .fields{margin-top:2px}
+.cardnum{position:relative}
+.cardnum svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;
+  stroke:rgba(43,38,32,.35);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.paynote{display:flex;align-items:flex-start;gap:9px;margin-top:14px;font-size:.8rem;color:rgba(43,38,32,.55);line-height:1.45}
+.paynote svg{flex:none;width:14px;height:14px;margin-top:2px;stroke:var(--sun2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== summary ===== */
+.sum{border-radius:24px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,248,236,.42));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 24px 60px -30px rgba(40,18,2,.42),inset 0 1px 0 rgba(255,255,255,.7)}
+.sum-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;
+  border-bottom:1px solid var(--line)}
+.sum-head h2{font-family:var(--d);font-weight:400;font-size:1.1rem}
+.sum-toggle{display:none;align-items:center;gap:10px;font-family:var(--m);font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--sun2)}
+.sum-toggle b{font-family:var(--d);font-weight:500;font-size:1rem;color:var(--ink);letter-spacing:0}
+.sum-toggle .chev{transition:transform .3s var(--ease)}
+.sum.open .sum-toggle .chev{transform:rotate(180deg)}
+.ccy{display:flex;gap:5px}
+.ccy button{font-family:var(--m);font-size:.54rem;letter-spacing:.1em;padding:7px 11px;border-radius:999px;
+  border:1px solid rgba(43,38,32,.18);color:rgba(43,38,32,.6);transition:.25s var(--ease)}
+.ccy button.on{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+.sum-body{padding:8px 22px 22px}
+
+.line{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.thumb{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+  background:radial-gradient(80% 70% at 50% 32%,rgba(255,255,255,.6),transparent 60%),linear-gradient(155deg,#FBEAD2,#F4D8B4);
+  border:1px solid rgba(255,255,255,.7)}
+.orb{width:46%;aspect-ratio:1/1.42;border-radius:46% 46% 44% 44%/40% 40% 60% 60%;
+  background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,177,99,.4));border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 4px 10px rgba(255,255,255,.6),inset 0 -5px 10px rgba(199,85,29,.22)}
+.orb.flat{aspect-ratio:1.6/1;border-radius:50%}
+.line .li-b{flex:1;min-width:0}
+.line .li-n{font-family:var(--d);font-weight:400;font-size:.92rem;line-height:1.25}
+.line .li-v{font-family:var(--m);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(43,38,32,.5);margin-top:4px}
+.line .li-v .uptag{color:var(--sun2)}
+.line .li-r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid rgba(43,38,32,.16);border-radius:999px;padding:2px}
+.qty button{width:24px;height:24px;border-radius:99px;font-family:var(--m);font-size:.85rem;color:rgba(43,38,32,.65);transition:.2s}
+.qty button:hover{background:rgba(43,38,32,.07);color:var(--ink)}
+.qty span{min-width:20px;text-align:center;font-family:var(--m);font-size:.7rem}
+.li-p{font-family:var(--d);font-weight:400;font-size:.95rem}
+.li-rm{font-family:var(--m);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(43,38,32,.38);transition:.2s}
+.li-rm:hover{color:var(--sun2)}
+.empty{padding:28px 0;text-align:center;font-family:var(--m);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(43,38,32,.5)}
+.empty a{color:var(--sun2)}
+
+/* upsell */
+.upsell{margin:18px 0 4px}
+.upsell h3{display:inline-flex;align-items:center;gap:12px;font-family:var(--m);font-size:.56rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--sun2);margin-bottom:12px}
+.upsell h3::before{content:"";width:22px;height:1px;background:rgba(199,85,29,.45)}
+.upsell .uprow{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;margin-bottom:8px;
+  background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.75);transition:.25s var(--ease)}
+.upsell .uprow .thumb{width:42px;height:42px;border-radius:11px}
+.upsell .uprow .un{flex:1;min-width:0}
+.upsell .uprow .un b{display:block;font-family:var(--d);font-weight:400;font-size:.82rem}
+.upsell .uprow .un span{font-family:var(--m);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(43,38,32,.5)}
+.upadd{font-family:var(--m);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  padding:9px 14px;border-radius:999px;border:1px solid rgba(232,114,47,.5);color:var(--sun2);transition:.25s var(--ease)}
+.upadd:hover{background:rgba(232,114,47,.1)}
+.upadd.added{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+
+/* totals */
+.tots{margin-top:14px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:.9rem;color:rgba(43,38,32,.7)}
+.trow.grand{padding-top:14px;margin-top:8px;border-top:1px solid var(--line);color:var(--ink);align-items:baseline}
+.trow.grand .k{font-family:var(--d);font-size:1.02rem}
+.trow.grand .v{font-family:var(--d);font-weight:500;font-size:1.45rem;letter-spacing:-.01em}
+.trow .free{font-family:var(--m);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun2)}
+.vatnote{font-size:.76rem;color:rgba(43,38,32,.45);margin-top:4px}
+
+/* pay button */
+.pay{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.paybtn{width:100%;font-family:var(--m);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#FFF7EC;
+  padding:18px 26px;border-radius:999px;background:linear-gradient(180deg,#F08038,var(--sun2));
+  box-shadow:0 14px 32px -10px rgba(216,98,43,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .3s,opacity .3s}
+.paybtn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(216,98,43,.7)}
+.paybtn:active{transform:scale(.98)}
+.paybtn:disabled{opacity:.6;transform:none;cursor:default}
+.pay .fine{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-family:var(--m);font-size:.52rem;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(43,38,32,.45)}
+
+/* trust + footer */
+.trust{grid-column:1/-1;margin-top:8px;border-top:1px solid rgba(43,38,32,.1);padding-top:22px;
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.trust span{font-family:var(--m);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,38,32,.55)}
+.legal{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 40px;
+  font-family:var(--m);font-size:.56rem;letter-spacing:.04em;color:rgba(43,38,32,.4);line-height:1.6}
+
+/* toast */
+.toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-180%);z-index:90;
+  display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:92vw;
+  background:rgba(33,24,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--foam);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 22px;
+  font-family:var(--m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;transition:transform .5s var(--ease)}
+.toast::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--sun);flex:none}
+.toast.on{transform:translate(-50%,0)}
+
+:focus-visible{outline:2px solid var(--sun2);outline-offset:3px;border-radius:6px}
+
+/* ===== mobile ===== */
+@media(max-width:880px){
+  .wrap{grid-template-columns:1fr;gap:20px}
+  .colR{position:static;order:-1}
+  .headline{order:-2}
+  .sum-toggle{display:inline-flex}
+  .ccy{display:none}
+  .sum .sum-body{display:none}
+  .sum.open .sum-body{display:block}
+  .sum.open .ccy{display:flex}
+  .sum-head{cursor:pointer}
+  .fields{grid-template-columns:1fr}
+  .fields .half{grid-column:auto}
+  .fields.two{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a href="shop.html" class="back">&larr; Back to shop</a>
+  <a href="index.html" class="wordmark">noair</a>
+  <span class="secure">
+    <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Secure
+  </span>
+</nav>
+
+<div class="wrap">
+
+  <div class="headline">
+    <span class="eye">secure checkout</span>
+    <h1>Nearly there.</h1>
+  </div>
+
+  <!-- ===================== summary (right / top on mobile) ===================== -->
+  <aside class="colR">
+    <div class="sum" id="sum">
+      <div class="sum-head" id="sumHead">
+        <h2>Your kit</h2>
+        <button class="sum-toggle" type="button" aria-expanded="false">
+          <b id="sumTotMini">£0.00</b>
+          <svg class="chev" width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="#C7551D" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <div class="ccy" id="ccy" role="group" aria-label="Currency">
+          <button type="button" data-ccy="GBP" class="on">GBP £</button>
+          <button type="button" data-ccy="USD">USD $</button>
+          <button type="button" data-ccy="CAD">CAD $</button>
+        </div>
+      </div>
+
+      <div class="sum-body">
+        <div id="lines"></div>
+
+        <div class="upsell" id="upsell">
+          <h3>Complete the kit</h3>
+          <!-- one-tap add-ons; these flow through as is_upsell:true when wired up -->
+        </div>
+
+        <div class="tots">
+          <div class="trow"><span>Subtotal</span><span id="tSub">£0.00</span></div>
+          <div class="trow"><span>Shipping</span><span class="free">Free · tracked</span></div>
+          <div class="trow grand"><span class="k">Total</span><span class="v" id="tGrand">£0.00</span></div>
+          <p class="vatnote">VAT included where applicable.</p>
+        </div>
+
+        <div class="pay">
+          <button class="paybtn" id="payBtn" form="coForm" type="submit">Pay £0.00</button>
+          <span class="fine"><span>256-bit encrypted</span><span>30-day returns</span><span>18+ only</span></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== form (left) ===================== -->
+  <main class="colL">
+    <form id="coForm" novalidate>
+
+      <section class="step">
+        <div class="step-head"><span class="step-num">01</span><h2>Contact</h2></div>
+        <div class="fields">
+          <div class="f full"><label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-num">02</span><h2>Delivery</h2></div>
+        <div class="fields">
+          <div class="f"><label for="fname">First name</label>
+            <input id="fname" autocomplete="given-name" placeholder="Mara" required></div>
+          <div class="f"><label for="lname">Last name</label>
+            <input id="lname" autocomplete="family-name" placeholder="Quinn" required></div>
+          <div class="f full"><label for="addr1">Address</label>
+            <input id="addr1" autocomplete="address-line1" placeholder="12 Shore Walk" required></div>
+          <div class="f full"><label for="addr2">Apartment, suite… <em style="opacity:.5;font-style:normal">(optional)</em></label>
+            <input id="addr2" autocomplete="address-line2" placeholder=""></div>
+          <div class="f"><label for="city">City</label>
+            <input id="city" autocomplete="address-level2" placeholder="Brighton" required></div>
+          <div class="f"><label for="zip">Postcode</label>
+            <input id="zip" autocomplete="postal-code" placeholder="BN1 1AA" required></div>
+          <div class="f full"><label for="country">Country</label>
+            <select id="country" autocomplete="country" required>
+              <option value="GB" selected>United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="IE">Ireland</option>
+              <option value="AU">Australia</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+            </select></div>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="step-num">03</span><h2>Payment</h2></div>
+        <div class="paycard">
+          <div class="fields">
+            <!-- NOTE: when the gateway lands, Collect.js mounts its secure iframe fields
+                 in place of these three inputs. Everything else on this page stays. -->
+            <div class="f full cardnum"><label for="ccnum">Card number</label>
+              <input id="ccnum" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/></svg>
+            </div>
+            <div class="f"><label for="ccexp">Expiry</label>
+              <input id="ccexp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required></div>
+            <div class="f"><label for="cccvv">Security code</label>
+              <input id="cccvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4" required></div>
+            <div class="f full"><label for="ccname">Name on card</label>
+              <input id="ccname" autocomplete="cc-name" placeholder="M QUINN" required></div>
+          </div>
+          <p class="paynote">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Card details are tokenised by our payment provider and never touch our servers. You'll see the full total before anything is charged.
+          </p>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <div class="trust">
+    <span>Discreet, unbranded packaging</span>
+    <span>Secure checkout</span>
+    <span>30-day returns</span>
+    <span>For adults 18+</span>
+  </div>
+</div>
+
+<p class="legal">For adults 18+ only. Keep away from children and pets. Use responsibly and in line with the laws of your country. Vapour products are not risk-free. © 2026 noair — NA-01</p>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* =====================================================================
+   VISUAL-ONLY CHECKOUT — no gateway wired yet.
+   LATER (NMI): Collect.js tokenises the card fields → POST /api/create-transaction with
+   { payment_token, currency: state.ccy, idempotency_key: crypto.randomUUID(),
+     items: state.cart.map(i => ({ sku: i.sku, qty: i.qty, is_upsell: i.is_upsell })),
+     customer: { email, first_name, last_name, address1, address2, city, zip, country } }
+   → see noair-backend/README.md → "Wire the storefront checkout".
+   SKUs below match noair-backend/db/seed.sql exactly.
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const SYM={GBP:"£",USD:"$",CAD:"C$"};
+/* price lists in minor units — mirrors the backend products table */
+const CATALOG={
+  "na01-device":   {name:"noair NA-01",        sub:"stone desktop vaporizer · device", GBP:8900, USD:12000, CAD:16500, orb:""},
+  "adapter-single":{name:"Dry Herb Adapter",   sub:"loose-leaf attachment · single",   GBP:2000, USD:2600,  CAD:3600,  orb:"flat"},
+  "glass-single":  {name:"Replacement Glass",  sub:"borosilicate chimney · single",    GBP:1500, USD:2000,  CAD:2800,  orb:""}
+};
+const UPSELLS=["adapter-single","glass-single"];
+
+const state={
+  ccy:"GBP",
+  cart:[{sku:"na01-device",qty:1,is_upsell:false}]
+};
+
+const money=(minor)=>SYM[state.ccy]+(minor/100).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const price=(sku)=>CATALOG[sku][state.ccy];
+
+let tT;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600);}
+
+/* ---------- render ---------- */
+function render(){
+  const lines=$("#lines");
+  if(!state.cart.length){
+    lines.innerHTML='<div class="empty">Your bag is empty — <a href="shop.html">back to the shop</a></div>';
+  }else{
+    lines.innerHTML=state.cart.map((l,i)=>{
+      const c=CATALOG[l.sku];
+      return '<div class="line">'+
+        '<div class="thumb"><div class="orb '+c.orb+'"></div></div>'+
+        '<div class="li-b">'+
+          '<div class="li-n">'+c.name+'</div>'+
+          '<div class="li-v">'+c.sub+(l.is_upsell?' · <span class="uptag">added at checkout</span>':'')+'</div>'+
+          '<div class="li-r">'+
+            '<span class="qty">'+
+              '<button type="button" data-i="'+i+'" data-q="dec" aria-label="Decrease">&minus;</button>'+
+              '<span>'+l.qty+'</span>'+
+              '<button type="button" data-i="'+i+'" data-q="inc" aria-label="Increase">+</button>'+
+            '</span>'+
+            '<span class="li-p">'+money(price(l.sku)*l.qty)+'</span>'+
+          '</div>'+
+          '<button type="button" class="li-rm" data-i="'+i+'" data-q="rm">Remove</button>'+
+        '</div>'+
+      '</div>';
+    }).join("");
+  }
+
+  /* upsell rows */
+  const up=$("#upsell");
+  up.querySelectorAll(".uprow").forEach(e=>e.remove());
+  UPSELLS.forEach(sku=>{
+    const c=CATALOG[sku];
+    const inCart=state.cart.some(l=>l.sku===sku);
+    const row=document.createElement("div");
+    row.className="uprow";
+    row.innerHTML='<div class="thumb"><div class="orb '+c.orb+'"></div></div>'+
+      '<div class="un"><b>'+c.name+'</b><span>'+money(price(sku))+'</span></div>'+
+      '<button type="button" class="upadd'+(inCart?' added':'')+'" data-sku="'+sku+'">'+(inCart?'Added ✓':'+ Add')+'</button>';
+    up.appendChild(row);
+  });
+
+  /* totals */
+  const sub=state.cart.reduce((s,l)=>s+price(l.sku)*l.qty,0);
+  $("#tSub").textContent=money(sub);
+  $("#tGrand").textContent=money(sub);
+  $("#sumTotMini").textContent=money(sub);
+  const pb=$("#payBtn");
+  pb.textContent="Pay "+money(sub);
+  pb.disabled=!state.cart.length;
+}
+
+/* ---------- cart interactions ---------- */
+$("#lines").addEventListener("click",e=>{
+  const b=e.target.closest("[data-q]");if(!b)return;
+  const i=+b.dataset.i,l=state.cart[i];if(!l)return;
+  if(b.dataset.q==="inc"&&l.qty<20)l.qty++;
+  if(b.dataset.q==="dec"){l.qty>1?l.qty--:state.cart.splice(i,1);}
+  if(b.dataset.q==="rm")state.cart.splice(i,1);
+  render();
+});
+$("#upsell").addEventListener("click",e=>{
+  const b=e.target.closest(".upadd");if(!b)return;
+  const sku=b.dataset.sku,idx=state.cart.findIndex(l=>l.sku===sku);
+  if(idx>-1){state.cart.splice(idx,1);toast("Removed — "+CATALOG[sku].name);}
+  else{state.cart.push({sku,qty:1,is_upsell:true});toast("Added — "+CATALOG[sku].name);}
+  render();
+});
+$("#ccy").addEventListener("click",e=>{
+  const b=e.target.closest("[data-ccy]");if(!b)return;
+  state.ccy=b.dataset.ccy;
+  document.querySelectorAll("#ccy button").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+
+/* mobile summary accordion */
+$("#sumHead").addEventListener("click",e=>{
+  if(e.target.closest("#ccy"))return;
+  if(!matchMedia("(max-width:880px)").matches)return;
+  const s=$("#sum");s.classList.toggle("open");
+  $(".sum-toggle").setAttribute("aria-expanded",s.classList.contains("open"));
+});
+
+/* ---------- demo card formatting (replaced by Collect.js later) ---------- */
+$("#ccnum").addEventListener("input",e=>{
+  e.target.value=e.target.value.replace(/\D/g,"").slice(0,16).replace(/(\d{4})(?=\d)/g,"$1 ");
+});
+$("#ccexp").addEventListener("input",e=>{
+  let v=e.target.value.replace(/\D/g,"").slice(0,4);
+  e.target.value=v.length>2?v.slice(0,2)+" / "+v.slice(2):v;
+});
+$("#cccvv").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);});
+
+/* ---------- submit (demo) ---------- */
+$("#coForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const form=e.target;
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+  const pb=$("#payBtn"),label=pb.textContent;
+  pb.disabled=true;pb.textContent="Processing…";
+  setTimeout(()=>{
+    toast("Demo checkout — payment gateway coming soon");
+    pb.disabled=false;pb.textContent=label;
+  },1200);
+});
+
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,498 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>noair api</title>
-<meta name="robots" content="noindex"></head>
-<body style="font-family:ui-monospace,monospace;background:#F6F0E2;color:#2B2620;display:grid;place-items:center;min-height:100vh;margin:0">
-<p>noair backend · <a href="/admin" style="color:#C7551D">/admin</a></p>
-</body></html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>noair — NA-01 desktop vaporizer · cool, clean draws</title>
+<meta name="description" content="The noair NA-01 — a stone desktop vaporizer with a hand-finished glass path. No flame, no smoke, just cool, clean vapour and the full flavour of your blend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --shell:#F6F0E2; --ink:#2B2620; --foam:#FFF8EC;
+  --sun:#E8722F; --sun2:#C7551D; --gold:#FFB163;
+  --d:"Unbounded",system-ui,sans-serif;
+  --b:"Inter Tight",system-ui,sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--b);background:var(--shell);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+
+/* ============ the journey ============ */
+.journey{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1C150E}
+.sea{position:absolute;top:0;left:0;will-change:transform;transform:translate3d(0,0,0)}
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 115% at 50% 38%,transparent 52%,rgba(43,22,5,.34))}
+.veil{position:absolute;inset:0;pointer-events:none;
+  opacity:calc(1 - min(1, var(--p,0)*7));
+  background:linear-gradient(90deg,transparent 52%,rgba(244,221,189,0) 60%,rgba(240,206,158,.5) 86%,rgba(238,199,146,.66))}
+.bar{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,248,236,.16);z-index:8}
+#barFill{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--sun))}
+
+.nav{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;justify-content:space-between;align-items:center;
+  padding:max(16px,env(safe-area-inset-top)) clamp(16px,3vw,34px) 0}
+.wordmark{font-family:var(--d);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;color:var(--foam);
+  text-shadow:0 2px 18px rgba(40,18,2,.4)}
+.bag{display:flex;align-items:center;gap:9px;font-family:var(--m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--foam);padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,250,240,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bag b{display:inline-flex;min-width:17px;height:17px;align-items:center;justify-content:center;border-radius:99px;
+  background:var(--sun);font-size:.58rem;padding:0 4px;font-weight:500}
+.bag b.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.5)}}
+
+.hint{position:absolute;right:clamp(16px,3vw,34px);top:50%;transform:translateY(-50%);z-index:7;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  opacity:calc(1 - min(1, var(--p,0)*9));pointer-events:none}
+.hint span{writing-mode:vertical-rl;font-family:var(--m);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,248,236,.85);text-shadow:0 1px 10px rgba(40,18,2,.5)}
+.hint .line{width:1px;height:46px;background:rgba(255,248,236,.3);position:relative;overflow:hidden}
+.hint .line::after{content:"";position:absolute;left:0;top:-12px;width:1px;height:12px;background:var(--gold);
+  animation:drip 1.6s var(--ease) infinite}
+@keyframes drip{to{top:46px}}
+
+/* ============ liquid glass dock ============ */
+.dock{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:9;
+  width:min(740px,calc(100% - 24px));border-radius:24px;padding:16px 20px 18px;
+  background:linear-gradient(150deg,rgba(255,250,240,.22),rgba(255,248,238,.07) 55%,rgba(255,244,230,.14));
+  backdrop-filter:blur(26px) saturate(1.45);-webkit-backdrop-filter:blur(26px) saturate(1.45);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 26px 60px -18px rgba(40,18,2,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08);
+  animation:rise .9s var(--ease) .25s both}
+@keyframes rise{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
+.dock::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.16) 46%,transparent 58%)}
+.dock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.kicker{font-family:var(--m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,248,236,.66)}
+.dots{display:flex;gap:6px}
+.dots i{width:5px;height:5px;border-radius:99px;background:rgba(255,248,236,.3);transition:.4s}
+.dots i.on{background:var(--gold);box-shadow:0 0 10px rgba(255,177,99,.8)}
+
+.panes{display:grid}
+.pane{grid-area:1/1;display:flex;flex-direction:column;gap:13px;opacity:0;transform:translateY(10px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.p-name{font-family:var(--d);font-weight:500;font-size:clamp(1.02rem,2.4vw,1.22rem);color:var(--foam);letter-spacing:.005em}
+.p-sub{display:block;margin-top:4px;font-family:var(--m);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,236,.6)}
+.p-stars{display:flex;align-items:center;gap:8px;font-family:var(--m);font-size:.62rem;letter-spacing:.08em;
+  color:rgba(255,248,236,.78);padding-top:4px}
+.p-stars i{font-style:normal;font-size:.84rem;letter-spacing:2px;color:transparent;
+  background:linear-gradient(90deg,var(--gold) var(--fill,96%),rgba(255,248,236,.26) 0);
+  -webkit-background-clip:text;background-clip:text}
+.p-buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-family:var(--m);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.07);color:rgba(255,250,240,.88);
+  transition:.3s var(--ease)}
+.pill s{opacity:.55;margin-left:4px}
+.pill:hover{border-color:rgba(255,255,255,.7)}
+.pill.on{background:rgba(255,250,240,.94);color:#41301C;border-color:transparent;box-shadow:0 6px 18px -6px rgba(40,18,2,.45)}
+.price{font-family:var(--d);font-weight:500;font-size:clamp(1.15rem,2.6vw,1.35rem);color:var(--foam);margin-left:auto}
+.atc{font-family:var(--m);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#FFF7EC;
+  padding:13px 22px;border-radius:999px;background:linear-gradient(180deg,#F08038,var(--sun2));
+  box-shadow:0 12px 28px -8px rgba(216,98,43,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .3s}
+.atc:hover{transform:translateY(-2px);box-shadow:0 16px 34px -8px rgba(216,98,43,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.atc:active{transform:scale(.97)}
+
+/* toast — top, since the dock owns the bottom */
+.toast{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-180%);z-index:90;
+  display:flex;gap:10px;align-items:center;white-space:nowrap;max-width:92vw;
+  background:rgba(33,24,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--foam);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 22px;
+  font-family:var(--m);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  transition:transform .5s var(--ease)}
+.toast::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--sun);flex:none}
+.toast.on{transform:translate(-50%,0)}
+
+/* ============ after the release ============ */
+.after{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:16px;padding:80px 24px;background:var(--shell)}
+.after .mono{display:flex;align-items:center;gap:14px;font-family:var(--m);font-size:.62rem;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(43,38,32,.5)}
+.after .mono::before,.after .mono::after{content:"";width:36px;height:1px;background:rgba(43,38,32,.3)}
+.after h2{font-family:var(--d);font-weight:400;font-size:clamp(1.5rem,3.6vw,2.4rem);max-width:18ch;line-height:1.2}
+.after p{max-width:46ch;color:rgba(43,38,32,.65)}
+
+@media(max-width:560px){
+  .dock{padding:15px 16px 16px;border-radius:20px}
+  .pills{width:100%}
+  .price{margin-left:0}
+  .atc{flex:1;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ============ grafted sections (match hero language) ============ */
+.sec{padding:clamp(72px,10vw,128px) clamp(20px,5vw,56px);position:relative}
+.inner{max-width:1180px;margin:0 auto}
+.eye{display:inline-flex;align-items:center;gap:12px;font-family:var(--m);font-size:.62rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sun2)}
+.eye::before{content:"";width:30px;height:1px;background:rgba(199,85,29,.45)}
+.h-sec{font-family:var(--d);font-weight:400;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;margin:18px 0 0;max-width:20ch}
+.lede{margin-top:16px;max-width:50ch;color:rgba(43,38,32,.66);font-size:1.04rem}
+.head-block{margin-bottom:54px;max-width:640px}
+.gcard{position:relative;border-radius:22px;padding:30px 28px;
+  background:linear-gradient(150deg,rgba(255,255,255,.7),rgba(255,248,236,.4));
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 20px 50px -26px rgba(40,18,2,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.draw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.draw-grid .gcard{display:flex;gap:18px;align-items:flex-start}
+.di{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#FFE9D2,#FFD0A4);border:1px solid rgba(255,255,255,.7)}
+.di svg{width:24px;height:24px;stroke:var(--sun2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.draw-grid h3{font-family:var(--d);font-weight:400;font-size:1.18rem;margin-bottom:6px}
+.draw-grid p{color:rgba(43,38,32,.66);font-size:.92rem}
+@media(max-width:720px){.draw-grid{grid-template-columns:1fr}}
+.heat-band{background:linear-gradient(180deg,transparent,rgba(255,177,99,.12),transparent)}
+.heat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.heat-c{border-radius:20px;padding:26px 22px;background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,248,236,.38));
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 16px 40px -24px rgba(40,18,2,.4)}
+.heat-c .d{width:34px;height:34px;border-radius:99px;margin-bottom:16px;box-shadow:0 0 0 5px rgba(255,255,255,.5)}
+.heat-c .tt{font-family:var(--d);font-size:1.3rem}
+.heat-c .ll{font-family:var(--m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun2);margin:4px 0 10px}
+.heat-c p{font-size:.84rem;color:rgba(43,38,32,.62)}
+@media(max-width:760px){.heat-row{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.heat-row{grid-template-columns:1fr}}
+.rev-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev .s{font-size:.86rem;letter-spacing:2px;color:var(--sun);margin-bottom:12px}
+.rev p{font-family:var(--d);font-weight:400;font-size:1.06rem;line-height:1.4;margin-bottom:16px}
+.rev .who{font-family:var(--m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(43,38,32,.5)}
+@media(max-width:780px){.rev-row{grid-template-columns:1fr}}
+.cta-band{text-align:center;padding:clamp(70px,9vw,120px) 24px;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(232,114,47,.12),transparent 60%)}
+.cta-band h2{font-family:var(--d);font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);max-width:18ch;margin:14px auto 18px;line-height:1.14}
+.cta-band p{max-width:46ch;margin:0 auto 30px;color:rgba(43,38,32,.66)}
+.btn-sun{display:inline-flex;align-items:center;gap:10px;font-family:var(--m);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:#FFF7EC;padding:16px 30px;border-radius:999px;text-decoration:none;
+  background:linear-gradient(180deg,#F08038,var(--sun2));
+  box-shadow:0 14px 32px -10px rgba(216,98,43,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .3s}
+.btn-sun:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(216,98,43,.7)}
+.foot{background:#211810;color:var(--foam);padding:64px clamp(20px,5vw,56px) 36px}
+.foot-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:38px;
+  padding-bottom:40px;border-bottom:1px solid rgba(255,248,236,.12)}
+.foot-brand{font-family:var(--d);font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin-bottom:12px}
+.foot p{color:rgba(255,248,236,.6);font-size:.9rem;max-width:300px}
+.foot h5{font-family:var(--m);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,236,.45);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a{color:rgba(255,248,236,.78);font-size:.9rem;text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--foam)}
+.foot-bot{max-width:1180px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;font-family:var(--m);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,248,236,.4)}
+.foot-bot .lg{max-width:62ch;text-transform:none;letter-spacing:.02em;line-height:1.5}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+.up{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<section class="journey" id="journey">
+  <div class="stage" id="stage">
+    <video id="sea" class="sea" src="finished_vid.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+
+    <header class="nav">
+      <span class="wordmark">noair</span>
+      <button class="bag" id="bagBtn">Bag <b id="bagN">0</b></button>
+    </header>
+
+    <div class="hint" aria-hidden="true"><span>scroll — walk the shore</span><i class="line"></i></div>
+
+    <div class="dock" id="dock">
+      <div class="dock-head">
+        <span class="kicker" id="kick">01 / 03 — the device</span>
+        <span class="dots" id="dots"><i class="on"></i><i></i><i></i></span>
+      </div>
+      <div class="panes">
+
+        <article class="pane on" data-name="NOAIR NA-01">
+          <div class="p-top">
+            <div>
+              <h1 class="p-name">noair NA-01</h1>
+              <span class="p-sub">stone desktop vaporizer · dry herb — wax — 510</span>
+            </div>
+            <span class="p-stars"><i style="--fill:96%">★★★★★</i><b>4.8 · 214</b></span>
+          </div>
+          <div class="p-buy">
+            <div class="pills">
+              <button class="pill on" data-price="89.00">Device · £89</button>
+              <button class="pill" data-price="99.00">+ Adapter · £99 <s>£109</s></button>
+            </div>
+            <span class="price">£89.00</span>
+            <button class="atc">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="pane" data-name="Dry Herb Adapter" aria-hidden="true">
+          <div class="p-top">
+            <div>
+              <h2 class="p-name">Dry Herb Adapter</h2>
+              <span class="p-sub">loose-leaf botanical attachment · fits NA-01</span>
+            </div>
+            <span class="p-stars"><i style="--fill:98%">★★★★★</i><b>4.9 · 87</b></span>
+          </div>
+          <div class="p-buy">
+            <div class="pills">
+              <button class="pill on" data-price="20.00">Single · £20</button>
+              <button class="pill" data-price="36.00">2-pack · £36 <s>£40</s></button>
+            </div>
+            <span class="price">£20.00</span>
+            <button class="atc">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="pane" data-name="Replacement Glass" aria-hidden="true">
+          <div class="p-top">
+            <div>
+              <h2 class="p-name">Replacement Glass</h2>
+              <span class="p-sub">borosilicate chimney + collar · fits NA-01</span>
+            </div>
+            <span class="p-stars"><i style="--fill:94%">★★★★★</i><b>4.7 · 53</b></span>
+          </div>
+          <div class="p-buy">
+            <div class="pills">
+              <button class="pill on" data-price="15.00">Single · £15</button>
+              <button class="pill" data-price="27.00">2-pack · £27 <s>£30</s></button>
+            </div>
+            <span class="price">£15.00</span>
+            <button class="atc">Add to cart</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== the difference (graft point) ===== -->
+<section class="after">
+  <span class="mono">no smoke · only vapour</span>
+  <h2>A cooler, cleaner way to enjoy your blend.</h2>
+  <p>The NA-01 never burns. It warms dry botanicals just enough to release a soft, even vapour — so every draw lands smoother, lighter, and full of the flavour an open flame burns away.</p>
+</section>
+
+<!-- ===== the draw ===== -->
+<section class="sec">
+  <div class="inner">
+    <div class="head-block up">
+      <span class="eye">the draw</span>
+      <h2 class="h-sec">Why it feels so much smoother.</h2>
+      <p class="lede">Heat, not fire. That one difference changes everything about how a session lands.</p>
+    </div>
+    <div class="draw-grid">
+      <div class="gcard up">
+        <div class="di"><svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 4.5 5.5 4.5 8.5a4.5 4.5 0 0 1-9 0C7.5 8.5 9.5 6.5 12 3z"/></svg></div>
+        <div><h3>Cooler on every draw</h3><p>Vapour forms well below the point of burning, so it reaches you soft and cool instead of hot and sharp.</p></div>
+      </div>
+      <div class="gcard up">
+        <div class="di"><svg viewBox="0 0 24 24"><path d="M4 13c4 0 4-3.5 8-3.5S16 13 20 13"/><path d="M4 17c4 0 4-3.5 8-3.5S16 17 20 17"/></svg></div>
+        <div><h3>Gentler on the throat</h3><p>No smoke and no scorch means far less harshness — easier, lighter draws that don't catch.</p></div>
+      </div>
+      <div class="gcard up">
+        <div class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <div><h3>Fuller flavour</h3><p>Gentle heat draws out the true character of your blend that an open flame simply burns off. You taste what's actually there.</p></div>
+      </div>
+      <div class="gcard up">
+        <div class="di"><svg viewBox="0 0 24 24"><path d="M3 12h6l2-3.5 2.5 7 2-3.5h3.5"/></svg></div>
+        <div><h3>Discreet &amp; low-odour</h3><p>Vapour is lighter and fades fast — a more considerate, more refined way to take a quiet moment at home.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== heat profiles ===== -->
+<section class="sec heat-band">
+  <div class="inner">
+    <div class="head-block up">
+      <span class="eye">four profiles</span>
+      <h2 class="h-sec">Dial in your draw.</h2>
+      <p class="lede">Lower for bright, delicate flavour; higher for a fuller, richer session. The choice is yours, every time.</p>
+    </div>
+    <div class="heat-row">
+      <div class="heat-c up"><div class="d" style="background:radial-gradient(circle at 35% 30%,#FFE7BE,#FFB163)"></div><div class="tt">Light</div><div class="ll">Bright &amp; delicate</div><p>The gentlest setting. Maximum flavour, the lightest, airiest vapour.</p></div>
+      <div class="heat-c up"><div class="d" style="background:radial-gradient(circle at 35% 30%,#FFD49C,#F0913E)"></div><div class="tt">Warm</div><div class="ll">Balanced</div><p>An easy middle ground — smooth, flavourful and even.</p></div>
+      <div class="heat-c up"><div class="d" style="background:radial-gradient(circle at 35% 30%,#F7B388,#E8722F)"></div><div class="tt">Rich</div><div class="ll">Full-bodied</div><p>Denser, warmer vapour with a deeper, rounder character.</p></div>
+      <div class="heat-c up"><div class="d" style="background:radial-gradient(circle at 35% 30%,#EC9A78,#C7551D)"></div><div class="tt">Full</div><div class="ll">Maximum</div><p>The fullest draw the NA-01 offers, while staying clear of a flame.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== reviews ===== -->
+<section class="sec">
+  <div class="inner">
+    <div class="head-block up">
+      <span class="eye">4.8 average · 214 reviews</span>
+      <h2 class="h-sec">Quietly obsessed.</h2>
+    </div>
+    <div class="rev-row">
+      <div class="gcard rev up"><div class="s">★★★★★</div><p>"Honestly didn't expect the difference. So much smoother than what I'm used to — and you actually taste the blend."</p><span class="who">Mara · verified</span></div>
+      <div class="gcard rev up"><div class="s">★★★★★</div><p>"It's become a ritual. Load it, pick a heat, sit down. Feels like a proper object, not a gadget."</p><span class="who">Devin · verified</span></div>
+      <div class="gcard rev up"><div class="s">★★★★★</div><p>"The low setting is unreal for flavour. Cool draws, no harshness, barely any smell. Sold."</p><span class="who">Priya · verified</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== shop CTA ===== -->
+<section class="cta-band">
+  <span class="eye" style="justify-content:center">the kit</span>
+  <h2>Everything you need for the smoothest draw at home.</h2>
+  <p>Start with the device on its own, or take the complete herb bundle and have it all in one box.</p>
+  <a class="btn-sun" href="shop.html">Shop the NA-01 &rarr;</a>
+</section>
+
+<!-- ===== footer ===== -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">noair</div>
+      <p>A quieter, cleaner way to enjoy your blend. Hand-cast, glass-finished, built for the smoothest draw at home.</p>
+    </div>
+    <div>
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="shop.html">NA-01 device</a></li>
+        <li><a href="shop.html">Herb bundle</a></li>
+        <li><a href="shop.html">Dry herb adapters</a></li>
+        <li><a href="shop.html">Replacement glass</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>noair</h5>
+      <ul>
+        <li><a href="shop.html">Shop all</a></li>
+        <li><a href="#journey">The shore</a></li>
+        <li><a href="shop.html#faq">FAQ</a></li>
+        <li><a href="shop.html#faq">Shipping &amp; returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span class="lg">For adults 18+ only. Keep away from children and pets. Use responsibly and in line with the laws of your country. Vapour products are not risk-free.</span>
+    <span>© 2026 noair — NA-01</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ===== footage constants — tune here ===== */
+const VID_R = 3220/2572;   // your clip's exact aspect
+const F0    = 0.353;       // opening window = your red box (left 35.3%)
+const YT=0.03, YB=0.68;    // vertical band that must stay visible (products whole)
+const KICKS = ['01 / 03 — the device','02 / 03 — dry herb adapter','03 / 03 — replacement glass'];
+
+const $=s=>document.querySelector(s);
+const journey=$('#journey'),stage=$('#stage'),sea=$('#sea'),barFill=$('#barFill'),
+      kick=$('#kick'),dots=[...document.querySelectorAll('#dots i')],
+      panes=[...document.querySelectorAll('.pane')],toastEl=$('#toast'),bagN=$('#bagN');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* toast + bag */
+let tT,bag=0;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2400);}
+$('#bagBtn').addEventListener('click',()=>toast('Bag (demo) — '+bag+' item'+(bag===1?'':'s')));
+sea.addEventListener('error',()=>toast('Video missing — keep finished_vid.mp4 beside this file'));
+
+/* sizing: open on the red box, never clip a product vertically */
+let vw=0,vh=0,D=0,Hd=0,baseTy=0,travel=0,budget=1;
+function layout(){
+  vw=stage.clientWidth; vh=stage.clientHeight;
+  let hd=(vw/F0)/VID_R;
+  const hdMin=Math.max(vh,vw/VID_R);
+  const hdMax=Math.max(vh/(YB-YT),hdMin);
+  Hd=Math.min(Math.max(hd,hdMin),hdMax);
+  D=Hd*VID_R;
+  baseTy=Math.min(0,Math.max(vh-Hd, vh/2-((YT+YB)/2)*Hd));
+  travel=Math.max(0,D-vw);
+  sea.style.width=D+'px'; sea.style.height=Hd+'px';
+  budget=Math.round(vh*(vw<700?2.6:2.2));
+  journey.style.height=(vh+budget)+'px';
+}
+/* scroll → progress, smoothed */
+let target=0,p=0,seg=0;
+function calcTarget(){target=Math.min(1,Math.max(0,(window.scrollY-journey.offsetTop)/budget));}
+function apply(){
+  sea.style.transform='translate3d('+(-travel*p).toFixed(2)+'px,'+baseTy.toFixed(2)+'px,0)';
+  stage.style.setProperty('--p',p.toFixed(4));
+  barFill.style.width=(p*100).toFixed(2)+'%';
+  let s=seg;
+  if(s===0&&p>0.36)s=1;
+  if(s===1&&p>0.69)s=2;
+  if(s===2&&p<0.64)s=1;
+  if(s===1&&p<0.31)s=0;
+  if(s!==seg){
+    seg=s;
+    panes.forEach((el,i)=>{el.classList.toggle('on',i===seg);el.setAttribute('aria-hidden',i!==seg);});
+    dots.forEach((el,i)=>el.classList.toggle('on',i===seg));
+    kick.textContent=KICKS[seg];
+  }
+}
+function loop(){
+  p+=reduce?(target-p):(target-p)*0.14;
+  if(Math.abs(target-p)<0.0004)p=target;
+  apply();
+  requestAnimationFrame(loop);
+}
+
+/* pills, price, add-to-cart */
+panes.forEach(pane=>{
+  const pills=[...pane.querySelectorAll('.pill')],price=pane.querySelector('.price');
+  pills.forEach(b=>b.addEventListener('click',()=>{
+    pills.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    price.textContent='£'+(+b.dataset.price).toFixed(2);
+  }));
+  pane.querySelector('.atc').addEventListener('click',()=>{
+    bag++;bagN.textContent=bag;
+    bagN.classList.remove('pop');void bagN.offsetWidth;bagN.classList.add('pop');
+    const sel=pane.querySelector('.pill.on');
+    toast('Added — '+pane.dataset.name+' ('+sel.textContent.split('·')[0].trim()+')');
+  });
+});
+
+/* autoplay safety */
+const tryPlay=()=>{sea.muted=true;sea.play().catch(()=>{});};
+if(reduce){sea.pause();}
+else{tryPlay();['touchstart','click'].forEach(ev=>addEventListener(ev,tryPlay,{once:true,passive:true}));}
+
+/* go */
+layout();calcTarget();p=target;apply();
+requestAnimationFrame(loop);
+addEventListener('scroll',calcTarget,{passive:true});
+addEventListener('resize',()=>{layout();calcTarget();},{passive:true});
+})();
+</script>
+
+<script>
+/* reveal for grafted sections only — hero script above is untouched */
+(function(){
+  var ups=[].slice.call(document.querySelectorAll('.up'));
+  if(!('IntersectionObserver' in window)){ups.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.14});
+  ups.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
